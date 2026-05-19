@@ -3,7 +3,9 @@ package database
 import (
 	"database/sql"
 	"fmt"
+	"time"
 
+	_ "github.com/lib/pq"
 	"github.com/taufiqkba/foods_app/internal/config"
 )
 
@@ -26,6 +28,11 @@ func ConnnectPostgres(cfg config.DBConfig) (db *sql.DB, err error) {
 	if err = db.Ping(); err != nil {
 		return nil, err
 	}
+
+	db.SetMaxOpenConns(cfg.MaxOpenConns)
+	db.SetMaxIdleConns(cfg.MaxIdleConns)
+	db.SetConnMaxLifetime(time.Duration(cfg.MaxLifetime) * time.Second)
+	db.SetConnMaxIdleTime(time.Duration(cfg.MaxIdleTime) * time.Second)
 
 	return
 

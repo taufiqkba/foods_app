@@ -1,9 +1,8 @@
 package main
 
 import (
-	"fmt"
-
 	"github.com/taufiqkba/foods_app/internal/config"
+	"github.com/taufiqkba/foods_app/internal/infra/database"
 )
 
 func main() {
@@ -13,5 +12,11 @@ func main() {
 	}
 
 	cfg := config.GetConfig()
-	fmt.Printf("%+v\n", cfg)
+	db, err := database.ConnnectPostgres(cfg.DB)
+	if err != nil {
+		panic(err)
+	}
+
+	_ = db
+	// fmt.Printf("%+v\n", cfg)
 }
